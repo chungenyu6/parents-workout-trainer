@@ -52,6 +52,7 @@ type ActivityRecord = {
   sortDate?: string;
   activity: "散步";
   minutes?: number;
+  beforeStrength?: boolean;
   conditionNote?: string;
 };
 
@@ -88,13 +89,13 @@ const trainingPlans = [
   {
     id: "A",
     days: "週二・週五",
-    dates: "11/17・11/20",
+    dates: "12/1・12/4",
     exercises: ["彈力帶胸推", "彈力帶肩推", "深蹲", "提踵"],
   },
   {
     id: "B",
     days: "週三・週六",
-    dates: "11/18・11/21",
+    dates: "12/2・12/5",
     exercises: ["彈力帶划船", "彈力帶擴胸", "深蹲", "提踵"],
   },
 ];
@@ -252,16 +253,22 @@ const conceptCards: ConceptCard[] = [
 ];
 
 const week = [
-  { weekday: "一", date: "11/16", sortDate: "2026-11-16" },
-  { weekday: "二", date: "11/17", sortDate: "2026-11-17" },
-  { weekday: "三", date: "11/18", sortDate: "2026-11-18" },
-  { weekday: "四", date: "11/19", sortDate: "2026-11-19" },
-  { weekday: "五", date: "11/20", sortDate: "2026-11-20" },
-  { weekday: "六", date: "11/21", sortDate: "2026-11-21" },
+  { weekday: "一", date: "11/30", sortDate: "2026-11-30" },
+  { weekday: "二", date: "12/1", sortDate: "2026-12-01" },
+  { weekday: "三", date: "12/2", sortDate: "2026-12-02" },
+  { weekday: "四", date: "12/3", sortDate: "2026-12-03" },
+  { weekday: "五", date: "12/4", sortDate: "2026-12-04" },
+  { weekday: "六", date: "12/5", sortDate: "2026-12-05" },
 ];
 
 const workoutRecords: Record<PersonId, WorkoutRecord[]> = {
   dad: [
+    { date: "2", day: "週三", sortDate: "2026-12-02", label: "Day 48", planId: "B", sets: 3, completedMoves: 4, exerciseResults: [
+      { name: "彈力帶划船", reps: 10, sets: 3, equipment: "red-band" },
+      { name: "彈力帶擴胸", reps: 10, sets: 3, equipment: "red-band" },
+      { name: "深蹲", reps: 10, sets: 3, equipment: "bodyweight" },
+      { name: "提踵", reps: 10, sets: 3, equipment: "bodyweight" },
+    ], summary: "先散步，再完成 B 日四個動作，各 10 下 × 3 組。上半身使用紅色彈力帶（6–10 lbs），深蹲與提踵徒手。" },
     { date: "19", day: "週四", sortDate: "2026-11-19", label: "Day 47", planId: "B", sets: 3, completedMoves: 4, exerciseResults: [
       { name: "彈力帶划船", reps: 10, sets: 3, equipment: "red-band" },
       { name: "彈力帶擴胸", reps: 10, sets: 3, equipment: "red-band" },
@@ -389,6 +396,12 @@ const workoutRecords: Record<PersonId, WorkoutRecord[]> = {
     { date: "10", day: "週一", label: "Day 1", minutes: 20, hipHingeReps: 10, sets: 1, summary: "約 20 分鐘，自己完成；身體感覺舒服，並願意下次再做。" },
   ],
   mom: [
+    { date: "2", day: "週三", sortDate: "2026-12-02", label: "Day 47", planId: "B", sets: 3, completedMoves: 4, exerciseResults: [
+      { name: "彈力帶划船", reps: 10, sets: 3, equipment: "yellow-band" },
+      { name: "彈力帶擴胸", reps: 10, sets: 3, equipment: "yellow-band" },
+      { name: "深蹲", reps: 10, sets: 3, equipment: "bodyweight" },
+      { name: "提踵", reps: 10, sets: 3, equipment: "bodyweight" },
+    ], summary: "先散步，再完成 B 日四個動作，各 10 下 × 3 組。上半身使用黃色彈力帶（2–5 lbs），深蹲與提踵徒手。" },
     { date: "19", day: "週四", sortDate: "2026-11-19", label: "Day 46", planId: "B", sets: 3, completedMoves: 4, exerciseResults: [
       { name: "彈力帶划船", reps: 10, sets: 3, equipment: "yellow-band" },
       { name: "彈力帶擴胸", reps: 10, sets: 3, equipment: "yellow-band" },
@@ -524,6 +537,7 @@ const workoutRecords: Record<PersonId, WorkoutRecord[]> = {
 
 const activityRecords: Record<PersonId, ActivityRecord[]> = {
   dad: [
+    { date: "2", day: "週三", sortDate: "2026-12-02", activity: "散步", beforeStrength: true },
     { date: "2", day: "週一", sortDate: "2026-11-02", activity: "散步", minutes: 60, conditionNote: "散步後聽起來蠻累。" },
     { date: "17", day: "週六", sortDate: "2026-10-17", activity: "散步", minutes: 60 },
     { date: "24", day: "週四", sortDate: "2026-09-24", activity: "散步", minutes: 60 },
@@ -532,6 +546,7 @@ const activityRecords: Record<PersonId, ActivityRecord[]> = {
     { date: "12", day: "週三", activity: "散步", minutes: 60 },
   ],
   mom: [
+    { date: "2", day: "週三", sortDate: "2026-12-02", activity: "散步", beforeStrength: true },
     { date: "2", day: "週一", sortDate: "2026-11-02", activity: "散步", minutes: 60, conditionNote: "散步後聽起來蠻累。" },
     { date: "24", day: "週四", sortDate: "2026-09-24", activity: "散步", minutes: 60 },
     { date: "5", day: "週六", sortDate: "2026-09-05", activity: "散步", minutes: 60 },
@@ -602,27 +617,28 @@ export default function Home() {
   const weeklyStrengthCount = personWeeklyTrainingRecords.reduce((total, record) => total + record.sessions, 0);
   const strengthCount = personRecords.length + weeklyStrengthCount;
   const activityCount = personActivities.length;
-  const novemberStrengthRecords = personRecords.filter((record) => record.sortDate?.startsWith("2026-11-"));
-  const novemberWalkRecords = personActivities.filter((record) => record.sortDate?.startsWith("2026-11-"));
-  const novemberNoStrengthRecords = personNoStrengthRecords.filter((record) => record.sortDate?.startsWith("2026-11-"));
-  const novemberWeeklyStrengthCount = personWeeklyTrainingRecords
-    .filter((record) => record.sortDate.startsWith("2026-11-"))
+  const decemberStrengthRecords = personRecords.filter((record) => record.sortDate?.startsWith("2026-12-"));
+  const decemberWalkRecords = personActivities.filter((record) => record.sortDate?.startsWith("2026-12-"));
+  const decemberNoStrengthRecords = personNoStrengthRecords.filter((record) => record.sortDate?.startsWith("2026-12-"));
+  const decemberWeeklyStrengthCount = personWeeklyTrainingRecords
+    .filter((record) => record.sortDate.startsWith("2026-12-"))
     .reduce((total, record) => total + record.sessions, 0);
   const todayStart = new Date();
   todayStart.setHours(0, 0, 0, 0);
-  const monthDays = Array.from({ length: 30 }, (_, index) => {
+  const monthDays = Array.from({ length: 31 }, (_, index) => {
     const date = String(index + 1);
-    const strength = novemberStrengthRecords.find((record) => record.date === date);
-    const walk = novemberWalkRecords.find((record) => record.date === date);
-    const noStrength = novemberNoStrengthRecords.find((record) => record.date === date);
-    const calendarDate = new Date(2026, 10, index + 1);
+    const strength = decemberStrengthRecords.find((record) => record.date === date);
+    const walk = decemberWalkRecords.find((record) => record.date === date);
+    const noStrength = decemberNoStrengthRecords.find((record) => record.date === date);
+    const calendarDate = new Date(2026, 11, index + 1);
     const isFuture = calendarDate > todayStart;
 
-    if (strength) return { date, status: "strength", detail: strength.sets ? `${strength.sets} 組` : "組數未回報", label: `11 月 ${date} 日，有進行肌力訓練${strength.sets ? `，${strength.sets} 組` : "，組數未回報"}` };
-    if (walk) return { date, status: "walk", detail: walk.minutes ? `${walk.minutes} 分` : "散步", label: `11 月 ${date} 日，散步${walk.minutes ? ` ${walk.minutes} 分鐘` : ""}` };
-    if (noStrength) return { date, status: "no-strength", detail: "未做肌力", label: `11 月 ${date} 日，未進行肌力訓練` };
-    if (isFuture) return { date, status: "future", detail: "", label: `11 月 ${date} 日，尚未到達` };
-    return { date, status: "empty", detail: "未回報", label: `11 月 ${date} 日，尚未回報` };
+    if (strength && walk) return { date, status: "strength", detail: "散步＋肌力", label: `12 月 ${date} 日，散步與肌力訓練` };
+    if (strength) return { date, status: "strength", detail: strength.sets ? `${strength.sets} 組` : "組數未回報", label: `12 月 ${date} 日，有進行肌力訓練${strength.sets ? `，${strength.sets} 組` : "，組數未回報"}` };
+    if (walk) return { date, status: "walk", detail: walk.minutes ? `${walk.minutes} 分` : "散步", label: `12 月 ${date} 日，散步${walk.minutes ? ` ${walk.minutes} 分鐘` : ""}` };
+    if (noStrength) return { date, status: "no-strength", detail: "未做肌力", label: `12 月 ${date} 日，未進行肌力訓練` };
+    if (isFuture) return { date, status: "future", detail: "", label: `12 月 ${date} 日，尚未到達` };
+    return { date, status: "empty", detail: "未回報", label: `12 月 ${date} 日，尚未回報` };
   });
   const concept = conceptCards[conceptIndex];
   const dailyIndex = useMemo(() => new Date().getDate() % conceptCards.length, []);
@@ -722,7 +738,7 @@ export default function Home() {
                     return <div key={day.sortDate} className={`day-cell ${status}`}>
                     <span>{day.weekday}</span>
                     <strong>{day.date}</strong>
-                    <small>{status === "done" ? "肌力" : status === "walk" ? "散步" : status === "no-strength" ? "未做肌力" : "—"}</small>
+                    <small>{status === "done" ? (personActivities.some((record) => record.sortDate === day.sortDate) ? "散步＋肌力" : "肌力") : status === "walk" ? "散步" : status === "no-strength" ? "未做肌力" : "—"}</small>
                     </div>;
                   })()
                 ))}
@@ -744,7 +760,7 @@ export default function Home() {
             <section aria-labelledby="exercise-title" className="training-program">
               <div className="section-heading">
                   <div>
-                    <div className="section-kicker">11/16—11/21 本週課表</div>
+                    <div className="section-kicker">11/30—12/5 本週課表</div>
                   <h2 id="exercise-title">兩種訓練日，交替進行</h2>
                   </div>
                 <span className={`band-chip ${personId === "dad" ? "red" : "yellow"}`}>
@@ -818,9 +834,9 @@ export default function Home() {
             <section className="activity-map" aria-labelledby="activity-map-title">
               <div className="activity-map-heading">
                 <div>
-                  <span className="section-kicker">2026 年 11 月</span>
-                  <h2 id="activity-map-title">十一月活動地圖</h2>
-                  <p>{person.label}本月 {novemberStrengthRecords.length + novemberWeeklyStrengthCount} 次肌力、{novemberWalkRecords.length} 次散步、{novemberNoStrengthRecords.length} 天明確未做肌力。</p>
+                  <span className="section-kicker">2026 年 12 月</span>
+                  <h2 id="activity-map-title">十二月活動地圖</h2>
+                  <p>{person.label}本月 {decemberStrengthRecords.length + decemberWeeklyStrengthCount} 次肌力、{decemberWalkRecords.length} 次散步、{decemberNoStrengthRecords.length} 天明確未做肌力。</p>
                 </div>
                 <div className="activity-legend" aria-label="活動地圖圖例">
                   <span><i className="strength" />肌力</span>
@@ -829,9 +845,9 @@ export default function Home() {
                   <span><i className="empty" />未回報</span>
                 </div>
               </div>
-              <div className="month-grid" role="grid" aria-label={`${person.label} 2026 年 11 月活動紀錄`}>
+              <div className="month-grid" role="grid" aria-label={`${person.label} 2026 年 12 月活動紀錄`}>
                 {(["一", "二", "三", "四", "五", "六", "日"] as const).map((weekday) => <span className="month-weekday" role="columnheader" key={weekday}>{weekday}</span>)}
-                {Array.from({ length: 6 }, (_, index) => <span className="month-offset" aria-hidden="true" key={`offset-${index}`} />)}
+                {Array.from({ length: 1 }, (_, index) => <span className="month-offset" aria-hidden="true" key={`offset-${index}`} />)}
                 {monthDays.map((day) => (
                   <div className={`month-day ${day.status}`} role="gridcell" aria-label={day.label} key={day.date}>
                     <span>{day.date}</span>
@@ -844,7 +860,7 @@ export default function Home() {
             </section>
             <section className="record-month" aria-labelledby="record-title">
               <div className="section-heading">
-                <div><div className="section-kicker">2026 年 8–11 月</div><h2 id="record-title">{strengthCount} 次肌力・{activityCount} 次散步</h2></div>
+                <div><div className="section-kicker">2026 年 8–12 月</div><h2 id="record-title">{strengthCount} 次肌力・{activityCount} 次散步</h2></div>
                 <span className="positive-badge">本週肌力目標已達成</span>
               </div>
               {timelineRecords.map((record) => record.kind === "weekly-strength" ? (
@@ -870,7 +886,7 @@ export default function Home() {
                   <div className="record-date"><strong>{record.date}</strong><span>{record.day}</span></div>
                   <div className="record-content">
                     <strong>散步・{record.minutes ? `${record.minutes} 分鐘` : "時間未回報"}</strong>
-                    <p>這天以散步作為其他活動，沒有肌力訓練紀錄。</p>
+                    {record.beforeStrength && <p>在肌力訓練前先散步。</p>}
                     <div className="record-moves" aria-label={`${record.day}完成的其他活動`}>
                       <span>散步：{record.minutes ? `${record.minutes} 分鐘` : "時間未記錄"}</span>
                     </div>
